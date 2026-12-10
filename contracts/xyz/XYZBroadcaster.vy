@@ -3,18 +3,19 @@
 @title XYZ Broadcaster
 @author CurveFi
 @license MIT
-@custom:version 0.0.2
+@custom:version 0.0.3
 @custom:security security@curve.fi
 """
 
-version: public(constant(String[8])) = "0.0.2"
+version: public(constant(String[8])) = "0.0.3"
 
 event Broadcast:
     agent: indexed(Agent)
     chain_id: indexed(uint256)
-    nonce: uint256
+    nonce: indexed(uint256)
     digest: bytes32
     deadline: uint256
+    messages: DynArray[Message, MAX_MESSAGES]
 
 event ApplyAdmins:
     admins: AdminSet
@@ -107,7 +108,7 @@ def broadcast(_chain_id: uint256, _messages: DynArray[Message, MAX_MESSAGES], _t
     self.nonce[agent][_chain_id] = nonce + 1
     self.deadline[agent][_chain_id][nonce] = block.timestamp + ttl
 
-    log Broadcast(agent, _chain_id, nonce, digest, block.timestamp + ttl)
+    log Broadcast(agent, _chain_id, nonce, digest, block.timestamp + ttl, _messages)
 
 
 @external
