@@ -47,7 +47,7 @@ cached-property==1.5.2
     # via
     #   py-ecc
     #   py-evm
-cbor2==5.6.3
+cbor2==5.9.0
     # via vyper
 certifi==2024.2.2
     # via requests
@@ -194,6 +194,8 @@ frozenlist==1.4.1
     # via
     #   aiohttp
     #   aiosignal
+greenlet==3.5.5
+    # via sqlalchemy
 hexbytes==0.3.1
     # via
     #   ape-hardhat
