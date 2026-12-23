@@ -4,9 +4,11 @@
 #
 #    pip-compile
 #
-aiohttp==3.9.5
+aiohappyeyeballs==2.7.1
+    # via aiohttp
+aiohttp==3.14.3
     # via web3
-aiosignal==1.3.1
+aiosignal==1.4.0
     # via aiohttp
 annotated-types==0.6.0
     # via pydantic
@@ -194,6 +196,8 @@ frozenlist==1.4.1
     # via
     #   aiohttp
     #   aiosignal
+greenlet==3.5.4
+    # via sqlalchemy
 hexbytes==0.3.1
     # via
     #   ape-hardhat
@@ -289,6 +293,10 @@ pre-commit==3.7.0
     # via -r requirements.in
 prompt-toolkit==3.0.43
     # via ipython
+propcache==0.5.2
+    # via
+    #   aiohttp
+    #   yarl
 protobuf==5.26.1
     # via web3
 ptyprocess==0.7.0
@@ -436,6 +444,8 @@ trie==3.0.1
     #   py-evm
 typing-extensions==4.11.0
     # via
+    #   aiohttp
+    #   aiosignal
     #   black
     #   eth-pydantic-types
     #   eth-rlp
@@ -474,7 +484,7 @@ wheel==0.43.0
     # via vyper
 wrapt==1.16.0
     # via deprecated
-yarl==1.9.4
+yarl==1.24.5
     # via
     #   aiohttp
     #   ape-etherscan
